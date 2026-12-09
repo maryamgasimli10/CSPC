@@ -179,13 +179,13 @@ plt.savefig("results/A6_knn_sweep.png", dpi=150)
 plt.close()
 
 
-chosen_k = 5
+chosen_k =5
 knn_scaled = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=chosen_k)).fit(Xc_train, c_train)
 knn_unscaled = KNeighborsClassifier(n_neighbors=chosen_k).fit(Xc_train, c_train)
 print(f"\nAt K={chosen_k}: Scaled test acc = {knn_scaled.score(Xc_test, c_test):.4f} vs Unscaled test acc = {knn_unscaled.score(Xc_test, c_test):.4f}")
 
 split_accs = []
-for rs in range(5):
+for rs in range(7):
     Xtr_s, Xte_s, ytr_s, yte_s = train_test_split(
         X, y_class, test_size=0.2, random_state=rs, stratify=y_class
     )
@@ -230,7 +230,7 @@ plt.savefig("results/A6_tree_sweep.png", dpi=150)
 plt.close()
 
 
-chosen_depth = 5
+chosen_depth = 7
 chosen_tree = DecisionTreeClassifier(criterion="entropy", max_depth=chosen_depth, random_state=0)
 chosen_tree.fit(Xc_train, c_train)
 print(f"\nTop 2 levels of Decision Tree (max_depth={chosen_depth}):")
